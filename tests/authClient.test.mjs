@@ -66,6 +66,10 @@ test('login, refresh and profile use the server-authenticated default client', a
     assert.equal(requests[3].url, requests[0].url);
     assert.equal(requests[3].options.headers['X-OTP'], '123456');
     assert.equal(requests[3].options.body.get('password'), 'test-password');
+    await client.loginWithPassword({
+      login: 'admin', password: 'test-password', scope: 'project:example',
+    });
+    assert.equal(requests[4].options.body.get('scope'), 'project:example');
     const requiredAction = {
       error: 'external_action_required',
       error_description: 'Complete the required actions in Keycloak, then sign in again.',

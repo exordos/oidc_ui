@@ -140,7 +140,7 @@ In the current version of the application, the main screen focuses on the login 
      - `login` — the user's login identifier (username or email);
      - `password` — the user's password;
      - `rememberMe` — a boolean flag that corresponds to the state of the `Remember me on this computer` checkbox (when `true`, tokens are saved in `localStorage`; when `false`, tokens are stored only in memory);
-     - `scope` — the access scope string (for example, `project:default`).
+     - `scope` — the `scope` query parameter from the login page URL, or `project:default` if it is missing. An explicit empty `scope=` requests a token without scope. This applies to the default-client login token; it does not modify the OIDC authorization request's scopes. Existing remembered tokens are reused until sign-out.
 6. The `loginWithPassword` function calls the backend token endpoint and receives a token response.
 7. On a successful response, the `authClient` module passes tokens to `tokenStorage`, which:
    - updates tokens in memory;

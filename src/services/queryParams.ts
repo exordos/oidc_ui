@@ -37,3 +37,11 @@ export function getTrimmedQueryParam(
   const trimmed = raw.trim();
   return trimmed === '' ? null : trimmed;
 }
+
+export function getLoginScopeFromUrl(): string {
+  if (typeof window === 'undefined') {
+    return 'project:default';
+  }
+
+  return new URLSearchParams(window.location.search).get('scope')?.trim() ?? 'project:default';
+}
