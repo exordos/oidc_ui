@@ -19,6 +19,7 @@ import type { FormEvent } from 'react';
 
 import { TokenRequestError, type AuthClient } from '../../services/authClient';
 import { getRequiredAccountAction } from '../../services/requiredAccountAction';
+import { getLoginScopeFromUrl } from '../../services/queryParams';
 import type { TokenStorage } from '../../services/tokenStorage';
 import { PrimaryButton } from '../ui/PrimaryButton/PrimaryButton';
 import { RequiredAccountActionDialog } from './RequiredAccountActionDialog';
@@ -65,7 +66,7 @@ export function LoginForm({ authClient, tokenStorage }: LoginFormProps): JSX.Ele
         login,
         password,
         rememberMe,
-        scope: 'project:default',
+        scope: getLoginScopeFromUrl(),
         ...(otp.trim() ? { otp: otp.trim() } : {}),
       });
 
